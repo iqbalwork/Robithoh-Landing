@@ -144,7 +144,7 @@ export const InteractiveTasbihPreview: React.FC = () => {
         <div className="text-center max-w-3xl mx-auto mb-14 space-y-3">
           <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-gold-light border border-gold-accent/30 text-xs font-bold text-secondary">
             <Sparkles className="w-3.5 h-3.5 text-secondary" />
-            <span>Interactive Haptic Tasbih • Update v1.2.0</span>
+            <span>Smart Digital Tasbih • Update v2.3.2</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-on-surface tracking-tight">
             Penghitung Dzikir Digital <span className="text-primary">Berdaya Haptik</span>

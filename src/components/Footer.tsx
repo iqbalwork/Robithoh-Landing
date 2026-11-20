@@ -111,7 +111,7 @@ export const Footer: React.FC<FooterProps> = () => {
                 <div className="flex items-center gap-2">
                   <span className="font-extrabold text-lg text-on-surface tracking-wider">ROBITHOH</span>
                   <span className="bg-gold-light text-amber-900 text-[10px] font-bold px-2 py-0.5 rounded-full border border-gold-accent/30">
-                    v2.0.0
+                    v2.3.2
                   </span>
                 </div>
               </div>
@@ -166,7 +166,7 @@ export const Footer: React.FC<FooterProps> = () => {
                 Distribusi &amp; Kontak
               </h4>
               <p className="text-slate-600 leading-relaxed text-xs">
-                Aplikasi Robithoh dapat diunduh langsung secara gratis melalui Google Play Store untuk seluruh perangkat Android (Android 7.0 Nougat ke atas). Pengguna perangkat Apple iOS (iPhone/iPad) dapat langsung mengakses versi Web App resmi melalui peramban Safari di <a href="https://robithoh-app.vercel.app" target="_blank" rel="noreferrer" className="underline font-bold text-white hover:text-gold-accent">robithoh-app.vercel.app</a>.
+                Aplikasi Robithoh dapat diunduh langsung secara gratis melalui Google Play Store untuk seluruh perangkat Android (Android 7.0 Nougat ke atas). Pengguna perangkat Apple iOS (iPhone/iPad) dapat langsung mengakses versi Web App resmi melalui peramban Safari di <a href="https://robithoh-app.vercel.app" target="_blank" rel="noreferrer" className="underline font-bold text-primary hover:text-primary-container">robithoh-app.vercel.app</a>.
               </p>
 
               <div className="space-y-2 pt-1">

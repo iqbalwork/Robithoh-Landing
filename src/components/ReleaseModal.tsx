@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { X, Sparkles, Smartphone, Check, Share2, ExternalLink, Globe, ScrollText, Volume2, Palette, Zap } from 'lucide-react';
+import { X, Sparkles, Smartphone, Check, Share2, ExternalLink, Calendar, Clock, BookOpen, BatteryCharging, Zap } from 'lucide-react';
 import confetti from 'canvas-confetti';
 
 interface ReleaseModalProps {
@@ -23,24 +23,20 @@ export const ReleaseModal: React.FC<ReleaseModalProps> = ({ isOpen, onClose }) =
     });
   };
 
-  const shareText = `📢 UPDATE MAJOR RESMI: ROBITHOH APP v2.0.0 SUDAH RILIS! 🎉
+  const shareText = `📢 UPDATE RESMI: ROBITHOH APP v2.3.2 SUDAH RILIS! 🎉
 
-Alhamdulillah, pembaruan Major Versi 2.0.0 (dan update stabil v2.1.1) untuk aplikasi amaliyah dan ibadah Robithoh telah hadir di Google Play Store!
+Alhamdulillah, pembaruan versi v2.3.2 (rangkaian rilis v2.1.0 – v2.3.2) untuk aplikasi amaliyah dan ibadah Robithoh telah hadir di Google Play Store & Web App iOS/Safari!
 
-✨ Yang Baru di Major Update v2.0.0:
-🌍 Direktori Wakil Talqin (Waktal) Dunia lengkap dengan pencarian lokasi dan majlis binaan.
-📜 Menu Maklumat & Informasi Resmi Pangersa Abah & Pesantren Sirnarasa.
-🔊 Pengaturan Volume Adzan Mandiri terpisah dari media sistem.
-🎨 Tampilan & Ikon Baru (Material Icons Extended & 3.dp card elevation).
-⚡ Navigasi Cepat & Predictive Back (Navigation 3).
+✨ Sorotan Fitur Utama v2.1.0 – v2.3.2:
+📿 Smart Digital Tasbih Merah-Putih (kurva Bezier interaktif & respon haptik).
+⏱️ Interactive Timer Tawajjuh 129 Detik (metronom, pulsing halo, & mode floating overlay).
+🗓️ Kalender Hijriyah & Falak (Kemenag MABIMS, Ummul Qura, Urfi, transisi Maghrib) + jadwal Manaqib CMS.
+📖 Quran Hub (pencarian 6.236 ayat, favorit & penanda tilawah, Mushaf Kemenag RI 604 halaman).
+🔋 Panduan Optimasi Baterai OEM, Notifikasi Syuruq/Isyroq & Tarhim Subuh, serta Smart Sync hemat kuota.
 
-🛠️ Peningkatan & Optimasi Sistem:
-• Performa aplikasi jauh lebih responsif, stabil, dan hemat daya.
-• Perbaikan tata letak kartu dan keterbacaan teks amaliyah.
-• Integrasi pencarian cerdas pada data wakil talqin dan maklumat.
-
-Yuk langsung perbarui aplikasi Robithoh di Google Play Store:
-👉 ${PLAY_STORE_URL}
+📱 Tersedia di Android & iOS/Web:
+• Google Play Store: ${PLAY_STORE_URL}
+• Web App iOS/Safari: https://robithoh-app.vercel.app
 
 Barokallohu fiikum! 🙏✨`;
 
@@ -69,18 +65,18 @@ Barokallohu fiikum! 🙏✨`;
         <div className="relative z-10 mb-6">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-red-soft border border-primary/20 text-xs font-bold text-primary mb-3 shadow-xs">
             <Sparkles className="w-3.5 h-3.5 text-primary" />
-            <span>Pembaruan Major Telah Rilis</span>
+            <span>Rilis Resmi Terbaru</span>
             <span className="px-2 py-0.2 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-bold">
-              v2.0.0
+              v2.3.2
             </span>
           </div>
 
           <h3 className="text-2xl sm:text-3xl font-extrabold text-on-surface tracking-tight leading-tight">
-            Robithoh App <span className="text-primary">v2.0.0</span> Resmi Hadir di{' '}
-            <span className="text-gold-accent">Google Play Store</span>! 🎉
+            Robithoh App <span className="text-primary">v2.3.2</span> Resmi Hadir di{' '}
+            <span className="text-gold-accent">Google Play &amp; Web App</span>! 🎉
           </h3>
           <p className="text-text-muted text-sm mt-1">
-            Alhamdulillah, rilis Major v2.0.0 membawa fitur Direktori Wakil Talqin Dunia, Maklumat Resmi, pengaturan volume adzan mandiri, serta peningkatan performa modern.
+            Pembaruan v2.3.2 membawa optimasi egress Supabase &amp; smart sync hemat kuota, pemisahan menu Customer Service &amp; Kerjasama/Bisnis, Panduan Fitur, serta seluruh inovasi v2.1.0–v2.3.1.
           </p>
         </div>
 
@@ -91,66 +87,66 @@ Barokallohu fiikum! 🙏✨`;
           <div className="space-y-3">
             <h4 className="text-xs font-bold text-primary uppercase tracking-wider flex items-center gap-1.5">
               <Sparkles className="w-3.5 h-3.5 text-gold-accent" />
-              <span>Fitur Utama Pembaruan v2.0.0:</span>
+              <span>Sorotan Fitur Utama (v2.1.0 – v2.3.2):</span>
             </h4>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
               <div className="p-4 rounded-2xl bg-surface-warm border border-border-hairline flex items-start gap-3.5 shadow-xs">
                 <div className="w-9 h-9 rounded-xl bg-red-soft text-primary flex items-center justify-center shrink-0 mt-0.5">
-                  <Globe className="w-4.5 h-4.5" />
+                  <Sparkles className="w-4.5 h-4.5" />
                 </div>
                 <div>
-                  <h5 className="text-sm font-bold text-on-surface">Direktori Wakil Talqin Dunia</h5>
+                  <h5 className="text-sm font-bold text-on-surface">Smart Digital Tasbih Merah-Putih</h5>
                   <p className="text-xs text-text-muted mt-1 leading-relaxed">
-                    Direktori Wakil Talqin (Waktal) lengkap dengan pencarian lokasi, riwayat khidmat, serta informasi majlis binaan di seluruh dunia.
+                    Untaian butir tasbih merah-putih dengan kurva Bezier interaktif, respon haptik taktil, serta preset Dzikir Jahr 165x &amp; Wirid Kemalaikatan.
                   </p>
                 </div>
               </div>
 
               <div className="p-4 rounded-2xl bg-surface-warm border border-border-hairline flex items-start gap-3.5 shadow-xs">
                 <div className="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0 mt-0.5">
-                  <ScrollText className="w-4.5 h-4.5" />
+                  <Clock className="w-4.5 h-4.5" />
                 </div>
                 <div>
-                  <h5 className="text-sm font-bold text-on-surface">Menu Maklumat &amp; Informasi Resmi</h5>
+                  <h5 className="text-sm font-bold text-on-surface">Timer Tawajjuh 129 Detik</h5>
                   <p className="text-xs text-text-muted mt-1 leading-relaxed">
-                    Pusat maklumat resmi dari Pangersa Abah &amp; Pesantren Sirnarasa yang tersaji secara terstruktur, akurat, dan terverifikasi.
-                  </p>
-                </div>
-              </div>
-
-              <div className="p-4 rounded-2xl bg-surface-warm border border-border-hairline flex items-start gap-3.5 shadow-xs">
-                <div className="w-9 h-9 rounded-xl bg-sky-50 text-sky-700 flex items-center justify-center shrink-0 mt-0.5">
-                  <Volume2 className="w-4.5 h-4.5" />
-                </div>
-                <div>
-                  <h5 className="text-sm font-bold text-on-surface">Volume Adzan Mandiri</h5>
-                  <p className="text-xs text-text-muted mt-1 leading-relaxed">
-                    Pengaturan volume adzan mandiri terpisah dari media sistem, memastikan kumandang adzan tetap terdengar optimal sesuai kebutuhan ibadah.
+                    Pengatur waktu tawajjuh interaktif 129 detik dilengkapi metronom berirama, efek pulsing halo, dan mode floating overlay.
                   </p>
                 </div>
               </div>
 
               <div className="p-4 rounded-2xl bg-surface-warm border border-border-hairline flex items-start gap-3.5 shadow-xs">
                 <div className="w-9 h-9 rounded-xl bg-gold-light text-amber-900 flex items-center justify-center shrink-0 mt-0.5">
-                  <Palette className="w-4.5 h-4.5 text-gold-accent" />
+                  <Calendar className="w-4.5 h-4.5 text-gold-accent" />
                 </div>
                 <div>
-                  <h5 className="text-sm font-bold text-on-surface">Tampilan &amp; Ikon Baru</h5>
+                  <h5 className="text-sm font-bold text-on-surface">Kalender Hijriyah &amp; Falak</h5>
                   <p className="text-xs text-text-muted mt-1 leading-relaxed">
-                    Pembaruan visual modern dengan Material Icons Extended serta elevasi kartu halus 3.dp yang lebih nyaman di mata.
+                    Hisab Kemenag MABIMS, Ummul Qura, dan Urfi lengkap dengan transisi Maghrib serta sinkronisasi jadwal Manaqib CMS ke kalender mobile.
+                  </p>
+                </div>
+              </div>
+
+              <div className="p-4 rounded-2xl bg-surface-warm border border-border-hairline flex items-start gap-3.5 shadow-xs">
+                <div className="w-9 h-9 rounded-xl bg-sky-50 text-sky-700 flex items-center justify-center shrink-0 mt-0.5">
+                  <BookOpen className="w-4.5 h-4.5" />
+                </div>
+                <div>
+                  <h5 className="text-sm font-bold text-on-surface">Quran Hub &amp; Mushaf Kemenag RI</h5>
+                  <p className="text-xs text-text-muted mt-1 leading-relaxed">
+                    Pencarian cepat 6.236 ayat, favorit &amp; penanda tilawah otomatis, serta Mushaf standar Kemenag RI 604 halaman 100% offline.
                   </p>
                 </div>
               </div>
 
               <div className="p-4 rounded-2xl bg-surface-warm border border-border-hairline flex items-start gap-3.5 shadow-xs sm:col-span-2">
                 <div className="w-9 h-9 rounded-xl bg-purple-50 text-purple-700 flex items-center justify-center shrink-0 mt-0.5">
-                  <Zap className="w-4.5 h-4.5" />
+                  <BatteryCharging className="w-4.5 h-4.5" />
                 </div>
                 <div>
-                  <h5 className="text-sm font-bold text-on-surface">Navigasi Cepat &amp; Predictive Back</h5>
+                  <h5 className="text-sm font-bold text-on-surface">Optimasi Baterai OEM, Syuruq/Tarhim &amp; Smart Sync</h5>
                   <p className="text-xs text-text-muted mt-1 leading-relaxed">
-                    Didukung arsitektur Navigation 3 untuk transisi antar halaman instan, gestur predictive back yang mulus, dan performa bebas hambatan.
+                    Panduan Optimasi Baterai OEM (Xiaomi, Oppo, Vivo, Infinix, dll.), banner akurasi notifikasi sholat, notifikasi Syuruq/Isyroq &amp; Tarhim Subuh, serta smart sync Supabase hemat kuota.
                   </p>
                 </div>
               </div>
@@ -161,13 +157,13 @@ Barokallohu fiikum! 🙏✨`;
           <div className="p-4 rounded-2xl bg-surface-warm border border-border-hairline space-y-2 shadow-xs">
             <h5 className="text-xs font-bold text-on-surface flex items-center gap-1.5">
               <Zap className="w-3.5 h-3.5 text-gold-accent" />
-              <span>Peningkatan Sistem &amp; Pengalaman Pengguna:</span>
+              <span>Riwayat Pembaruan v2.1.0 – v2.3.2:</span>
             </h5>
-            <ul className="text-xs text-text-muted space-y-1 pl-4 list-disc">
-              <li>Pembaruan basis kode Kotlin Multiplatform &amp; Jetpack Compose terbaru.</li>
-              <li>Performa rendering naskah amaliyah dan jadwal sholat lebih cepat dan hemat daya.</li>
-              <li>Optimalisasi ukuran aplikasi dan stabilitas notifikasi pengingat waktu sholat.</li>
-              <li>Integrasi antarmuka bersih sesuai standar desain Robithoh Design System (RDS).</li>
+            <ul className="text-xs text-text-muted space-y-1.5 pl-4 list-disc">
+              <li><strong className="text-on-surface">v2.3.2:</strong> Optimasi egress Supabase &amp; smart sync hemat kuota, pemisahan menu Customer Service &amp; Kerjasama/Bisnis (<span className="font-mono">+62 878-2288-2668</span>), serta menu Panduan Fitur di bagian Informasi.</li>
+              <li><strong className="text-on-surface">v2.3.1:</strong> Panduan Optimasi Baterai OEM (Xiaomi, Oppo, Vivo, Infinix, dll.), banner akurasi notifikasi sholat, serta persistensi tema gelap dan pengaturan pra-adzan di SQLite lokal.</li>
+              <li><strong className="text-on-surface">v2.3.0:</strong> Smart Digital Tasbih (butir merah-putih kurva Bezier interaktif &amp; haptik), Interactive Timer Tawajjuh 129 Detik (metronom, pulsing halo, floating overlay), serta sinkronisasi jadwal Manaqib CMS ke kalender mobile.</li>
+              <li><strong className="text-on-surface">v2.1.0 – v2.2.0:</strong> Kalender Hijriyah &amp; Falak (MABIMS, Ummul Qura, Urfi, transisi Maghrib), Robithoh Design System (RDS), notifikasi Syuruq/Isyroq &amp; Tarhim Subuh, Quran Hub (6.236 ayat, favorit, Mushaf 604 hal), serta akses Web App iOS/Safari (<span className="font-mono">robithoh-app.vercel.app</span>).</li>
             </ul>
           </div>
 

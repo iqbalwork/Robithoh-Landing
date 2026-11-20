@@ -11,17 +11,17 @@ export const ReleaseAnnouncementBar: React.FC<ReleaseAnnouncementBarProps> = ({
   onDismiss
 }) => {
   return (
-    <aside aria-label="Pengumuman Rilis v2.0.0" className="relative z-50 bg-gradient-to-r from-merah-950 via-[#40060B] to-merah-950 border-b border-emas-500/30 px-4 py-2.5 text-xs text-slate-200">
+    <aside aria-label="Pengumuman Rilis v2.3.2" className="relative z-50 bg-gradient-to-r from-merah-950 via-[#40060B] to-merah-950 border-b border-emas-500/30 px-4 py-2.5 text-xs text-slate-200">
       <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
         
         <div className="flex-1 flex items-center justify-center gap-2 sm:gap-3 flex-wrap text-center">
           <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-emas-500/20 text-emas-300 font-extrabold text-[10px] tracking-wide uppercase border border-emas-500/40">
             <Sparkles className="w-3 h-3 text-emas-400 animate-pulse" />
-            Pembaruan Major v2.0.0 Resmi Rilis
+            Pembaruan Resmi v2.3.2 Telah Rilis
           </span>
 
           <span className="text-slate-200 font-medium">
-            Telah Rilis: <strong className="text-white font-semibold">Direktori Wakil Talqin Dunia</strong>, <strong className="text-white font-semibold">Menu Maklumat &amp; Informasi Resmi</strong>, <strong className="text-white font-semibold">Volume Adzan Mandiri</strong>, serta <strong className="text-white font-semibold">Optimasi Performa</strong>!
+            Telah Hadir: <strong className="text-white font-semibold">Smart Tasbih Merah-Putih</strong>, <strong className="text-white font-semibold">Timer Tawajjuh 129 Detik</strong>, <strong className="text-white font-semibold">Kalender Hijriyah &amp; Falak</strong>, <strong className="text-white font-semibold">Quran Hub</strong>, &amp; <strong className="text-white font-semibold">Smart Sync Hemat Kuota</strong>!
           </span>
 
           <button

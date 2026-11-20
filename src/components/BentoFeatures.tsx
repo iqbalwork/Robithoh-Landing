@@ -17,7 +17,9 @@ import {
   Bookmark,
   WifiOff,
   ShieldCheck,
-  Check
+  Check,
+  Calendar,
+  BatteryCharging
 } from 'lucide-react';
 
 interface BentoFeaturesProps {
@@ -117,7 +119,7 @@ export const BentoFeatures: React.FC<BentoFeaturesProps> = ({ onOpenReleaseModal
         {/* Detailed Feature Showcase (Clean Modern Bento) */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           
-          {/* Tile 1: Mode Baru Al-Qur'an Per Halaman (Wide 2-col) */}
+          {/* Tile 1: Quran Hub & Mushaf Kemenag RI (Wide 2-col) */}
           <div className="md:col-span-2 bg-white rounded-3xl p-8 border border-border-hairline shadow-sm hover:shadow-md transition-all relative overflow-hidden flex flex-col justify-between">
             <div className="absolute top-0 right-0 w-80 h-80 bg-red-soft/30 rounded-bl-full pointer-events-none" />
             
@@ -129,7 +131,7 @@ export const BentoFeatures: React.FC<BentoFeaturesProps> = ({ onOpenReleaseModal
                   </div>
                   <div className="flex items-center gap-2">
                     <span className="px-3 py-1 rounded-full bg-red-soft text-primary text-xs font-bold tracking-wider uppercase">
-                      Baru di v1.2.0
+                      Quran Hub • v2.3.2
                     </span>
                     <span className="px-3 py-1 rounded-full bg-gold-light text-secondary text-xs font-bold tracking-wider uppercase">
                       Standar Kemenag RI
@@ -138,10 +140,10 @@ export const BentoFeatures: React.FC<BentoFeaturesProps> = ({ onOpenReleaseModal
                 </div>
 
                 <h3 className="text-2xl font-bold text-on-surface mb-2">
-                  Mode Baru Al-Qur'an Per Halaman (Mushaf Page)
+                  Quran Hub &amp; Mushaf Kemenag RI (604 Halaman)
                 </h3>
                 <p className="text-text-muted text-sm leading-relaxed mb-6">
-                  Rasakan kenyamanan membaca Al-Qur'an otentik layaknya memegang mushaf fisik standar Kementerian Agama RI lengkap 604 halaman. Navigasi lembaran utuh yang mulus, pemetaan ayat interaktif, loncat cepat juz dan surah, serta penanda bacaan terakhir otomatis.
+                  Pusat tilawah Al-Qur'an modern dengan pencarian cepat 6.236 ayat, favorit &amp; penanda tilawah otomatis, serta tampilan Mushaf fisik standar Kementerian Agama RI lengkap 604 halaman 30 juz yang 100% offline.
                 </p>
 
                 {/* Sub-cards */}
@@ -159,81 +161,81 @@ export const BentoFeatures: React.FC<BentoFeaturesProps> = ({ onOpenReleaseModal
                   <div className="p-4 rounded-2xl bg-surface-warm border border-border-hairline space-y-1">
                     <div className="flex items-center justify-between">
                       <span className="text-xs font-bold text-on-surface flex items-center gap-1.5">
-                        <Bookmark className="w-3.5 h-3.5 text-secondary" /> Interaktif
+                        <Search className="w-3.5 h-3.5 text-secondary" /> 6.236 Ayat
                       </span>
-                      <span className="text-[10px] px-1.5 py-0.5 rounded bg-gold-light text-secondary font-bold">Taktil</span>
+                      <span className="text-[10px] px-1.5 py-0.5 rounded bg-gold-light text-secondary font-bold">Instan</span>
                     </div>
-                    <p className="text-xs text-text-muted">Deteksi sentuh ayat di lembaran untuk melihat terjemah dan audio.</p>
+                    <p className="text-xs text-text-muted">Pencarian ayat, terjemah, dan lompat cepat surah maupun juz.</p>
                   </div>
 
                   <div className="p-4 rounded-2xl bg-surface-warm border border-border-hairline space-y-1">
                     <div className="flex items-center justify-between">
                       <span className="text-xs font-bold text-on-surface flex items-center gap-1.5">
-                        <Layers className="w-3.5 h-3.5 text-emerald-600" /> Dual Mode
+                        <Bookmark className="w-3.5 h-3.5 text-emerald-600" /> Favorit &amp; Penanda
                       </span>
-                      <span className="text-[10px] px-1.5 py-0.5 rounded bg-sky-50 text-sky-700 font-bold">Fleksibel</span>
+                      <span className="text-[10px] px-1.5 py-0.5 rounded bg-sky-50 text-sky-700 font-bold">Lokal</span>
                     </div>
-                    <p className="text-xs text-text-muted">Bebas beralih antara Mode Lembaran Mushaf atau Mode Ayat Tradisional.</p>
+                    <p className="text-xs text-text-muted">Simpan ayat favorit dan lanjutkan tilawah terakhir secara otomatis.</p>
                   </div>
                 </div>
               </div>
 
               <div className="pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-text-muted flex-wrap gap-2">
-                <span>Rendering Vektor Tajam &amp; Navigasi Halaman Cepat</span>
-                <span className="text-primary font-bold">114 Surah • 30 Juz • 604 Halaman</span>
+                <span>Robithoh Design System (RDS) &amp; Navigasi Halaman Cepat</span>
+                <span className="text-primary font-bold">114 Surah • 6.236 Ayat • 604 Halaman</span>
               </div>
             </div>
           </div>
 
-          {/* Tile 2: Halaman Khusus Doa & Live Search (1-col) */}
+          {/* Tile 2: Kalender Hijriyah, Falak & Jadwal Manaqib (1-col) */}
           <div className="bg-white rounded-3xl p-8 border border-border-hairline shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between gap-4 mb-4">
                 <div className="w-12 h-12 rounded-2xl bg-surface-warm border border-border-hairline flex items-center justify-center shadow-sm">
-                  <Search className="w-6 h-6 text-emerald-600" />
+                  <Calendar className="w-6 h-6 text-emerald-600" />
                 </div>
                 <span className="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-bold uppercase">
-                  Baru di v1.2.0
+                  v2.2.0 – v2.3.2
                 </span>
               </div>
 
               <h3 className="text-xl font-bold text-on-surface mb-2">
-                Halaman Khusus Doa &amp; Live Search
+                Kalender Hijriyah &amp; Falak
               </h3>
               <p className="text-text-muted text-sm leading-relaxed mb-4">
-                Pencarian doa amaliyah tarekat dengan fitur live search seketika untuk menemukan doa harian maupun doa khusus.
+                Kalender ibadah presisi dengan metode hisab Kemenag MABIMS, Ummul Qura, Urfi, transisi Maghrib, serta sinkronisasi jadwal Manaqib CMS.
               </p>
 
               <div className="space-y-2 text-xs">
                 <div className="p-3 rounded-xl bg-emerald-50/60 border border-emerald-200 flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <span className="w-2 h-2 rounded-full bg-emerald-600 animate-pulse" />
-                    <span className="text-on-surface font-semibold">Live Search Realtime</span>
+                    <span className="text-on-surface font-semibold">Sinkron Jadwal Manaqib CMS</span>
                   </div>
-                  <span className="text-emerald-700 font-bold">Cepat</span>
+                  <span className="text-emerald-700 font-bold">Otomatis</span>
                 </div>
                 <div className="p-2.5 rounded-xl bg-surface-warm border border-border-hairline flex items-center justify-between text-text-muted">
-                  <span>Nadzom Shalawat Bani Hasyim</span>
-                  <span className="text-on-surface font-semibold">Teks &amp; Terjemah</span>
+                  <span>Metode Hisab</span>
+                  <span className="text-on-surface font-semibold">MABIMS / Ummul Qura / Urfi</span>
                 </div>
                 <div className="p-2.5 rounded-xl bg-surface-warm border border-border-hairline flex items-center justify-between text-text-muted">
-                  <span>Doa Ba'da Sholat Jumat</span>
-                  <span className="text-on-surface font-semibold">Sahih</span>
+                  <span>Pergantian Hari Hijriyah</span>
+                  <span className="text-on-surface font-semibold">Transisi Maghrib</span>
                 </div>
                 <div className="p-2.5 rounded-xl bg-surface-warm border border-border-hairline flex items-center justify-between text-text-muted">
-                  <span>Wirid Kemalaikatan</span>
-                  <span className="text-primary font-semibold">7 Hari Lahir</span>
+                  <span>Notifikasi Ibadah Harian</span>
+                  <span className="text-primary font-semibold">Syuruq &amp; Tarhim Subuh</span>
                 </div>
               </div>
             </div>
 
             <div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-text-muted">
-              <span>Amaliyah Harian &amp; Khusus TQN</span>
-              <span className="text-emerald-700 font-bold">1-Ketukan</span>
+              <span>Hisab Falak &amp; Agenda Majlis</span>
+              <span className="text-emerald-700 font-bold">Akurat</span>
             </div>
           </div>
 
-          {/* Tile 3: 8 Varian Home Screen Widget (Wide 2-col) */}
+          {/* Tile 3: Smart Tasbih Merah-Putih & Timer Tawajjuh 129 Detik (Wide 2-col) */}
           <div className="md:col-span-2 bg-white rounded-3xl p-8 border border-border-hairline shadow-sm hover:shadow-md transition-all relative overflow-hidden flex flex-col justify-between">
             <div className="absolute top-0 right-0 w-80 h-80 bg-gold-light/40 rounded-bl-full pointer-events-none" />
             
@@ -241,11 +243,11 @@ export const BentoFeatures: React.FC<BentoFeaturesProps> = ({ onOpenReleaseModal
               <div>
                 <div className="flex items-center justify-between gap-4 mb-4 flex-wrap">
                   <div className="w-12 h-12 rounded-2xl bg-surface-warm border border-border-hairline flex items-center justify-center shadow-sm">
-                    <LayoutGrid className="w-6 h-6 text-secondary" />
+                    <Clock className="w-6 h-6 text-secondary" />
                   </div>
                   <div className="flex items-center gap-2">
                     <span className="px-3 py-1 rounded-full bg-gold-light text-secondary text-xs font-bold uppercase">
-                      Android Native
+                      Rilis v2.3.0
                     </span>
                     <span className="px-3 py-1 rounded-full bg-red-soft text-primary text-xs font-bold uppercase">
                       8 Varian Widget
@@ -254,84 +256,84 @@ export const BentoFeatures: React.FC<BentoFeaturesProps> = ({ onOpenReleaseModal
                 </div>
 
                 <h3 className="text-2xl font-bold text-on-surface mb-2">
-                  8 Varian Home Screen Widget Interaktif
+                  Smart Tasbih Merah-Putih &amp; Timer Tawajjuh 129 Detik
                 </h3>
                 <p className="text-text-muted text-sm leading-relaxed mb-6">
-                  Amalkan wirid dan pantau waktu sholat langsung dari layar utama ponsel Anda tanpa perlu membuka aplikasi. Perhitungan hisab realtime, sinkronisasi seketika, dan ornamen bersih.
+                  Berzikir lebih khusyuk dengan untaian butir tasbih merah-putih kurva Bezier interaktif &amp; haptik, Timer Tawajjuh 129 detik dengan metronom serta mode floating overlay, dan 8 varian Home Screen Widget Android.
                 </p>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div className="p-4 rounded-2xl bg-surface-warm border border-border-hairline space-y-1">
                     <div className="flex items-center justify-between">
                       <span className="text-xs font-bold text-on-surface flex items-center gap-1.5">
-                        <Clock className="w-3.5 h-3.5 text-primary" /> Jadwal Sholat (4x2 &amp; 4x1)
+                        <Sparkles className="w-3.5 h-3.5 text-primary" /> Smart Digital Tasbih
                       </span>
-                      <span className="text-[10px] px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 font-bold">Realtime</span>
+                      <span className="text-[10px] px-1.5 py-0.5 rounded bg-red-soft text-primary font-bold">Bezier &amp; Haptik</span>
                     </div>
-                    <p className="text-xs text-text-muted">Hitung mundur sholat fardhu &amp; waktu tarekat (Imsak, Syuruq, Tahajjud).</p>
+                    <p className="text-xs text-text-muted">Butir merah-putih interaktif dengan preset Dzikir Jahr 165x &amp; Wirid Kemalaikatan.</p>
                   </div>
 
                   <div className="p-4 rounded-2xl bg-surface-warm border border-border-hairline space-y-1">
                     <div className="flex items-center justify-between">
                       <span className="text-xs font-bold text-on-surface flex items-center gap-1.5">
-                        <Sparkles className="w-3.5 h-3.5 text-secondary" /> Tasbih Digital (2x2 &amp; 4x1)
+                        <Clock className="w-3.5 h-3.5 text-secondary" /> Timer Tawajjuh 129s
                       </span>
-                      <span className="text-[10px] px-1.5 py-0.5 rounded bg-gold-light text-secondary font-bold">1-Ketukan</span>
+                      <span className="text-[10px] px-1.5 py-0.5 rounded bg-gold-light text-secondary font-bold">Floating Overlay</span>
                     </div>
-                    <p className="text-xs text-text-muted">Penghitung wirid di layar beranda dengan tombol tambah cepat dan setel ulang target.</p>
+                    <p className="text-xs text-text-muted">Metronom teratur, efek pulsing halo, dan overlay mengambang untuk amaliyah khidmat.</p>
                   </div>
                 </div>
               </div>
 
               <div className="pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-text-muted">
-                <span>Didukung Jetpack Glance &amp; WidgetSync Otomatis</span>
-                <span className="text-secondary font-bold">Android 8.0 s/d 15+</span>
+                <span>Didukung Jetpack Glance Widget &amp; Animasi Halus</span>
+                <span className="text-secondary font-bold">Android &amp; Web App</span>
               </div>
             </div>
           </div>
 
-          {/* Tile 4: Kitab Manqobah 1–56 (3 Bahasa) & Amaliyah Lengkap */}
+          {/* Tile 4: Optimasi Baterai OEM, Syuruq/Tarhim & Smart Sync (1-col) */}
           <div className="bg-white rounded-3xl p-8 border border-border-hairline shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between gap-4 mb-4">
                 <div className="w-12 h-12 rounded-2xl bg-surface-warm border border-border-hairline flex items-center justify-center shadow-sm">
-                  <BookOpen className="w-6 h-6 text-secondary" />
+                  <BatteryCharging className="w-6 h-6 text-secondary" />
                 </div>
                 <span className="px-3 py-1 rounded-full bg-gold-light text-secondary text-xs font-bold uppercase">
-                  3 Bahasa
+                  v2.3.1 – v2.3.2
                 </span>
               </div>
 
               <h3 className="text-xl font-bold text-on-surface mb-2">
-                Kitab Manqobah 1–56
+                Optimasi Baterai OEM &amp; Smart Sync
               </h3>
               <p className="text-text-muted text-sm leading-relaxed mb-4">
-                Naskah lengkap Manqobah Syekh Abdul Qodir Al-Jailani r.a. untuk khidmah 12 bulan, Khotaman, serta Tawassul Silsilah Tarekat.
+                Menjamin notifikasi adzan, Syuruq, dan Tarhim Subuh tetap tepat waktu di berbagai merek HP serta hemat kuota internet.
               </p>
 
               <div className="space-y-1.5 text-xs">
                 <div className="p-2.5 rounded-xl bg-surface-warm border border-border-hairline flex items-center justify-between text-on-surface">
-                  <span className="font-medium">Teks Arab Berharokat</span>
-                  <span className="text-secondary font-bold">Sahih &amp; Jelas</span>
+                  <span className="font-medium">Panduan Baterai OEM</span>
+                  <span className="text-secondary font-bold">Xiaomi, Oppo, Vivo, dll.</span>
                 </div>
                 <div className="p-2.5 rounded-xl bg-surface-warm border border-border-hairline flex items-center justify-between text-on-surface">
-                  <span className="font-medium">Terjemah Bahasa Indonesia</span>
-                  <span className="text-secondary font-bold">Lengkap</span>
+                  <span className="font-medium">Tema Gelap &amp; Pra-Adzan</span>
+                  <span className="text-secondary font-bold">Persistensi SQLite</span>
                 </div>
                 <div className="p-2.5 rounded-xl bg-surface-warm border border-border-hairline flex items-center justify-between text-on-surface">
-                  <span className="font-medium">Terjemah Basa Sunda</span>
-                  <span className="text-secondary font-bold">Halus</span>
+                  <span className="font-medium">Smart Sync Supabase</span>
+                  <span className="text-secondary font-bold">Hemat Egress &amp; Kuota</span>
                 </div>
                 <div className="p-2.5 rounded-xl bg-surface-warm border border-border-hairline flex items-center justify-between text-on-surface">
-                  <span className="font-medium">Manqobah 1 s/d 56</span>
-                  <span className="text-primary font-bold">12 Bulan Amaliyah</span>
+                  <span className="font-medium">Menu Informasi &amp; CS</span>
+                  <span className="text-primary font-bold">Panduan &amp; Bisnis Terpisah</span>
                 </div>
               </div>
             </div>
 
             <div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-text-muted">
-              <span>Sanad TQN PP Suryalaya Sirnarasa</span>
-              <span className="text-secondary font-bold">100% Offline</span>
+              <span>Notifikasi Akurat &amp; Ringan</span>
+              <span className="text-secondary font-bold">100% Teruji</span>
             </div>
           </div>
 

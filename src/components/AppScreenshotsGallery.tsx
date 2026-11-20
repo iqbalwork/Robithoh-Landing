@@ -45,45 +45,45 @@ const showcaseScreens: ShowcaseScreen[] = [
     id: 'sholat',
     badge: 'Layar 02 • Ibadah',
     badgeType: 'secondary',
-    title: 'Jadwal Sholat 5 Waktu',
-    subtitle: 'Hisab Astronomis GPS',
-    description: 'Tabel jadwal imsakiyah, sholat fardhu, dhuha, dan terbit matahari berdasarkan garis lintang lokasi Anda.',
+    title: 'Jadwal Sholat & Pengingat Akurat',
+    subtitle: 'Hisab GPS, Syuruq/Isyroq & Tarhim Subuh',
+    description: 'Tabel jadwal imsakiyah, sholat fardhu, Syuruq/Isyroq, dhuha, dan Tarhim Subuh dengan banner akurasi notifikasi.',
     imageSrc: './assets/screenshots/sholat.png',
     features: [
-      'Notifikasi Nama Kota Bersih (Bukan GPS)',
-      'Standar Hisab Kemenag RI & Internasional',
-      'Pengingat 10 Menit Pra-Sholat & Adzan',
-      'Koreksi Menit Manual (Ihtiyat)'
+      'Notifikasi Syuruq/Isyroq & Tarhim Subuh',
+      'Banner Akurasi Notifikasi & Optimasi Baterai',
+      'Pengaturan Pra-Adzan Tersimpan di SQLite Lokal',
+      'Standar Hisab Kemenag RI & Koreksi Ihtiyat'
     ]
   },
   {
     id: 'quran',
     badge: 'Layar 03 • Tilawah',
     badgeType: 'primary',
-    title: 'Mushaf Digital Kemenag',
-    subtitle: '604 Halaman Standar Kemenag RI',
-    description: 'Tampilan 604 halaman mushaf standar dengan navigasi nomor halaman dan indeks surah cepat.',
+    title: 'Quran Hub & Mushaf Kemenag',
+    subtitle: 'Cari 6.236 Ayat & Mushaf 604 Halaman',
+    description: 'Pusat tilawah dengan pencarian 6.236 ayat, favorit, penanda bacaan, dan Mushaf Kemenag RI 604 halaman 100% offline.',
     imageSrc: './assets/screenshots/quran.png',
     features: [
-      'Mode Mushaf 604 Halaman Kemenag RI',
-      'Pemetaan Ayat Interaktif & Terjemah',
-      '114 Surah Lengkap 30 Juz 100% Offline',
-      'Banner Lanjut Baca Ayat Terakhir'
+      'Pencarian Cepat 6.236 Ayat Al-Qur\'an',
+      'Favorit & Penanda Tilawah Terakhir',
+      'Mode Mushaf 604 Halaman Kemenag RI Offline',
+      'Navigasi 114 Surah & 30 Juz Instan'
     ]
   },
   {
     id: 'tasbih',
     badge: 'Layar 04 • Tasbih',
     badgeType: 'primary',
-    title: 'Tasbih Digital Haptik',
-    subtitle: 'Penghitung Dzikir Interaktif',
-    description: 'Penghitung wirid dan dzikir jahr 165x atau target kustom dengan getaran haptik taktil.',
+    title: 'Smart Tasbih Merah-Putih',
+    subtitle: 'Untaian Butir Kurva Bezier & Haptik',
+    description: 'Tasbih digital interaktif dengan untaian butir merah-putih kurva Bezier, respon haptik, dan preset Dzikir Jahr 165x.',
     imageSrc: './assets/screenshots/tasbih.png',
     features: [
-      'Preset Dzikir Jahr 165x & Target Kustom',
+      'Untaian Butir Merah-Putih Kurva Bezier Interaktif',
+      'Preset Dzikir Jahr 165x & Wirid Kemalaikatan',
       'Respon Getaran Haptik Taktil & Suara',
-      'Indikator Putaran Selesai & Persentase',
-      'Tombol Hitung Luas 1-Ketukan Nyaman'
+      'Indikator Putaran Selesai & Target Kustom'
     ]
   },
   {
@@ -126,9 +126,54 @@ const showcaseScreens: ShowcaseScreen[] = [
     imageSrc: './assets/screenshots/pengaturan.png',
     features: [
       'Slider Volume Adzan Mandiri 0%–100%',
-      'Mode Senyap Praktis Saat Ibadah',
-      'Informasi Pembaruan v2.0.0',
-      'Akses Ulang Panduan Spotlight'
+      'Persistensi Tema Gelap & Pra-Adzan SQLite',
+      'Informasi Pembaruan v2.3.2 & Panduan Fitur',
+      'Pemisahan Menu CS & Kerjasama/Bisnis'
+    ]
+  },
+  {
+    id: 'tawajjuh',
+    badge: 'Layar 08 • Tawajjuh',
+    badgeType: 'primary',
+    title: 'Timer Tawajjuh 129 Detik',
+    subtitle: 'Metronom, Pulsing Halo & Floating Overlay',
+    description: 'Pengatur waktu tawajjuh khidmat 129 detik dengan metronom berirama, pulsing halo, dan mode floating overlay.',
+    imageSrc: './assets/screenshots/tawajjuh.png',
+    features: [
+      'Durasi Presisi 129 Detik untuk Tawajjuh',
+      'Metronom Visual & Audio Berirama',
+      'Efek Pulsing Halo yang Menenangkan',
+      'Mode Floating Overlay di Atas Layar'
+    ]
+  },
+  {
+    id: 'kalender-hijriyah',
+    badge: 'Layar 09 • Falak',
+    badgeType: 'emerald',
+    title: 'Kalender Hijriyah & Falak',
+    subtitle: 'MABIMS, Ummul Qura, Urfi & Manaqib CMS',
+    description: 'Kalender Hijriyah multi-metode hisab dengan transisi Maghrib dan sinkronisasi jadwal Manaqib CMS.',
+    imageSrc: './assets/screenshots/kalender_hijriyah.png',
+    features: [
+      'Metode Hisab Kemenag MABIMS, Ummul Qura & Urfi',
+      'Pergantian Tanggal Otomatis Saat Transisi Maghrib',
+      'Sinkronisasi Jadwal Manaqib CMS ke Kalender',
+      'Penanda Hari Besar Islam & Amaliyah Bulanan'
+    ]
+  },
+  {
+    id: 'optimasi-baterai',
+    badge: 'Layar 10 • Optimasi',
+    badgeType: 'gold',
+    title: 'Panduan Optimasi Baterai OEM',
+    subtitle: 'Xiaomi, Oppo, Vivo, Infinix & Lainnya',
+    description: 'Panduan langkah demi langkah agar notifikasi waktu sholat, Syuruq, dan Tarhim Subuh tidak tertunda sistem.',
+    imageSrc: './assets/screenshots/optimasi_baterai.png',
+    features: [
+      'Panduan Khusus OEM (Xiaomi, Oppo, Vivo, Infinix)',
+      'Mencegah Penghentian Alarm Latar Belakang',
+      'Terintegrasi dengan Banner Akurasi Notifikasi',
+      'Menjaga Ketepatan Waktu Adzan & Tarhim Subuh'
     ]
   }
 ];
@@ -172,7 +217,7 @@ export const AppScreenshotsGallery: React.FC = () => {
 
           <div className="flex items-center gap-2 bg-surface-container-high px-4 py-2.5 rounded-xl text-on-surface text-xs font-bold shrink-0 self-start md:self-end">
             <Smartphone className="w-4 h-4 text-primary" />
-            <span>Pratinjau Layar v2.0.0</span>
+            <span>Pratinjau Layar v2.3.2</span>
           </div>
         </div>
 
@@ -216,7 +261,7 @@ export const AppScreenshotsGallery: React.FC = () => {
           ))}
         </div>
 
-        {/* Additional Screen Preview Row: Dzikir, Kiblat & Pengaturan */}
+        {/* Additional Screen Preview Grid (2 symmetrical rows of 3 cards) */}
         <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
           {showcaseScreens.slice(4).map((screen) => (
             <div

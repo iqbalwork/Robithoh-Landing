@@ -68,11 +68,11 @@ export const DownloadCenterModal: React.FC<DownloadCenterModalProps> = ({ isOpen
             <div className="flex items-center gap-2 flex-wrap">
               <h3 className="text-xl font-bold text-on-surface tracking-tight">Download Center Robithoh</h3>
               <span className="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[11px] font-bold border border-emerald-200">
-                v2.0.0 Pembaruan Baru
+                v2.3.2 Rilis Terbaru
               </span>
             </div>
             <p className="text-xs text-text-muted mt-0.5">
-              Instalasi untuk Android (Google Play Store) &amp; iOS (Coming Soon)
+              Instalasi untuk Android (Google Play Store) &amp; iOS / Web App (Safari)
             </p>
           </div>
         </div>
@@ -90,12 +90,12 @@ export const DownloadCenterModal: React.FC<DownloadCenterModalProps> = ({ isOpen
                   Google Play Store
                 </span>
                 <span className="text-[10px] font-bold bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded text-emerald-700">
-                  Versi 2.0.0
+                  Versi 2.3.2
                 </span>
               </div>
 
               <p className="text-xs text-slate-600 leading-relaxed">
-                Aplikasi Robithoh v2.0.0 resmi rilis di Google Play Store dengan fitur Direktori Wakil Talqin Dunia, Menu Maklumat Resmi, dan Volume Adzan Mandiri.
+                Aplikasi Robithoh v2.3.2 resmi rilis di Google Play Store dengan Smart Tasbih Merah-Putih, Timer Tawajjuh 129 Detik, Kalender Hijriyah &amp; Falak, Quran Hub, serta optimasi baterai &amp; smart sync hemat kuota.
               </p>
 
               <a
@@ -112,26 +112,26 @@ export const DownloadCenterModal: React.FC<DownloadCenterModalProps> = ({ isOpen
 
               {/* Highlight Box with Clean 1-Line Bullets */}
               <div className="p-3 rounded-xl bg-white border border-slate-200/80 space-y-1.5 text-[11px] text-slate-700">
-                <span className="font-bold text-primary block text-[10px] uppercase tracking-wider mb-1">Highlight v2.0.0:</span>
+                <span className="font-bold text-primary block text-[10px] uppercase tracking-wider mb-1">Highlight v2.3.2:</span>
                 <div className="flex items-center gap-2">
                   <span className="w-1.5 h-1.5 rounded-full bg-primary shrink-0" />
-                  <span className="truncate">Direktori Wakil Talqin Dunia &amp; Majlis Binaan</span>
+                  <span className="truncate">Smart Tasbih Merah-Putih Kurva Bezier &amp; Haptik</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <span className="w-1.5 h-1.5 rounded-full bg-primary shrink-0" />
-                  <span className="truncate">Menu Maklumat Resmi Pangersa Abah</span>
+                  <span className="truncate">Timer Tawajjuh 129 Detik &amp; Floating Overlay</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <span className="w-1.5 h-1.5 rounded-full bg-primary shrink-0" />
-                  <span className="truncate">Pengaturan Volume Adzan Mandiri</span>
+                  <span className="truncate">Kalender Hijriyah &amp; Falak (MABIMS &amp; Transisi Maghrib)</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <span className="w-1.5 h-1.5 rounded-full bg-primary shrink-0" />
-                  <span className="truncate">Material Icons Extended &amp; 3.dp Card</span>
+                  <span className="truncate">Quran Hub (Cari 6.236 Ayat &amp; Mushaf 604 Hal)</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <span className="w-1.5 h-1.5 rounded-full bg-primary shrink-0" />
-                  <span className="truncate">Navigasi Cepat &amp; Predictive Back</span>
+                  <span className="truncate">Panduan Optimasi Baterai OEM &amp; Smart Sync</span>
                 </div>
               </div>
 
