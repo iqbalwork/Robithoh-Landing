@@ -6,6 +6,16 @@ export interface Release {
 // Urutan terbaru dulu. Versi di seluruh halaman mengikuti entri pertama.
 export const releases: Release[] = [
   {
+    version: 'v2.6.2',
+    changes: [
+      'Menu baru 14 Syair Suci: unduh per judul, lalu putar tanpa internet.',
+      'Tombol Jadwal Sholat dan Kiblat, lengkap dengan derajatnya, langsung di kartu sholat Beranda.',
+      'Perbaikan isi bacaan amaliyah mengikuti naskah Amaliah Mursyid terbaru.',
+      'Perbaikan penulisan alif dan harakat di mode tajwid Al-Qur\'an.',
+      'Tombol "Ke Atas" tidak lagi tertutup tombol tasbih atau pemutar audio, dan tampilan lebih rapi di mode gelap serta ukuran huruf besar.'
+    ]
+  },
+  {
     version: 'v2.5.0',
     changes: [
       'Font Arab baru LPMQ Isep Misbah, dengan teks amaliyah Arab dan Latin yang lebih tegas.',
