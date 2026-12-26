@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="id" class="scroll-smooth">
+<html lang="id" class="motion-safe:scroll-smooth">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/png" href="./assets/icons/icon.png" />
@@ -8,8 +8,8 @@
     <!-- Primary Meta Tags -->
     <title>Robithoh — Aplikasi Ibadah &amp; Amaliyah TQN Modern Multiplatform</title>
     <meta name="title" content="Robithoh — Aplikasi Ibadah &amp; Amaliyah TQN Modern Multiplatform" />
-    <meta name="description" content="Aplikasi Ibadah &amp; Amaliyah TQN Suryalaya Sirnarasa modern multiplatform: Mode Mushaf Al-Qur'an Kemenag RI 604 Halaman, Jadwal Sholat Presisi, Kompas Kiblat, Tasbih Digital Haptik, dan 100% Offline-First." />
-    <meta name="keywords" content="Robithoh, Robithoh v2.3.2, Mushaf Kemenag RI, Quran Hub, Smart Tasbih, Timer Tawajjuh 129 Detik, Kalender Hijriyah, TQN Suryalaya Sirnarasa, Dzikir Jahr, Dzikir Khofi, Manqobah Syeikh Abdul Qodir Al-Jailani, Tasbih Digital, Al-Quran Digital, Amaliyah, Thoriqoh Qodiriyyah Naqsyabandiyyah, Jadwal Sholat" />
+    <meta name="description" content="Dzikir, manaqib, mushaf Kemenag RI 604 halaman, jadwal sholat, dan arah kiblat dalam satu aplikasi untuk ikhwan &amp; akhwat TQN Suryalaya Sirnarasa. Tanpa iklan, dan naskahnya tetap bisa dibuka tanpa internet." />
+    <meta name="keywords" content="Robithoh, Mushaf Kemenag RI, Quran Hub, Smart Tasbih, Timer Tawajjuh 129 Detik, Kalender Hijriyah, TQN Suryalaya Sirnarasa, Dzikir Jahr, Dzikir Khofi, Manqobah Syeikh Abdul Qodir Al-Jailani, Tasbih Digital, Al-Quran Digital, Amaliyah, Thoriqoh Qodiriyyah Naqsyabandiyyah, Jadwal Sholat" />
     <meta name="author" content="Iqbal Fauzi (Robithoh Dev)" />
     <meta name="theme-color" content="#970012" />
     <link rel="canonical" href="https://robithoh.vercel.app/" />
@@ -18,20 +18,26 @@
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://robithoh.vercel.app/" />
     <meta property="og:title" content="Robithoh — Aplikasi Ibadah &amp; Amaliyah TQN Modern Multiplatform" />
-    <meta property="og:description" content="Aplikasi Ibadah &amp; Amaliyah TQN Suryalaya Sirnarasa modern multiplatform v2.3.2: Quran Hub, Smart Tasbih Merah-Putih, Timer Tawajjuh 129 Detik, Kalender Hijriyah &amp; Falak, Jadwal Sholat Presisi, &amp; 100% Offline-First." />
-    <meta property="og:image" content="./assets/icons/icon.png" />
+    <meta property="og:description" content="Dzikir, manaqib, mushaf Kemenag RI 604 halaman, jadwal sholat, dan arah kiblat dalam satu aplikasi untuk ikhwan &amp; akhwat TQN Suryalaya Sirnarasa. Tanpa iklan, dan naskahnya tetap bisa dibuka tanpa internet." />
+    <meta property="og:image" content="https://robithoh.vercel.app/assets/images/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Robithoh, aplikasi ibadah dan amaliyah TQN" />
 
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image" />
     <meta property="twitter:url" content="https://robithoh.vercel.app/" />
     <meta property="twitter:title" content="Robithoh — Aplikasi Ibadah &amp; Amaliyah TQN Modern Multiplatform" />
-    <meta property="twitter:description" content="Aplikasi Ibadah &amp; Amaliyah TQN Suryalaya Sirnarasa modern multiplatform v2.3.2: Quran Hub, Smart Tasbih Merah-Putih, Timer Tawajjuh 129 Detik, Kalender Hijriyah &amp; Falak, Jadwal Sholat Presisi, &amp; 100% Offline-First." />
-    <meta property="twitter:image" content="./assets/icons/icon.png" />
+    <meta property="twitter:description" content="Dzikir, manaqib, mushaf Kemenag RI 604 halaman, jadwal sholat, dan arah kiblat dalam satu aplikasi untuk ikhwan &amp; akhwat TQN Suryalaya Sirnarasa. Tanpa iklan, dan naskahnya tetap bisa dibuka tanpa internet." />
+    <meta property="twitter:image" content="https://robithoh.vercel.app/assets/images/og-image.jpg" />
 
-    <!-- Google Fonts: Plus Jakarta Sans, Amiri, and Material Symbols -->
+    <!-- Gambar hero dimuat lebih awal karena halaman dirender oleh JavaScript -->
+    <link rel="preload" as="image" href="./assets/screenshots/v2.6.2/home.webp" fetchpriority="high" />
+
+    <!-- Google Fonts: Plus Jakarta Sans dan Amiri -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Amiri:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet" />
 
     <!-- Structured Data (JSON-LD) -->
     <script type="application/ld+json">
@@ -39,24 +45,18 @@
       "@context": "https://schema.org",
       "@type": "SoftwareApplication",
       "name": "Robithoh",
-      "softwareVersion": "2.3.2",
       "operatingSystem": "Android, iOS, Web",
       "applicationCategory": "LifestyleApplication",
-      "aggregateRating": {
-        "@type": "AggregateRating",
-        "ratingValue": "4.9",
-        "ratingCount": "1250"
-      },
       "offers": {
         "@type": "Offer",
         "price": "0",
         "priceCurrency": "IDR"
       },
-      "description": "Aplikasi Ibadah & Amaliyah TQN Suryalaya Sirnarasa modern multiplatform dengan Mode Mushaf Al-Qur'an Kemenag RI, Jadwal Sholat Presisi, dan 100% Offline-First."
+      "description": "Dzikir, manaqib, mushaf Kemenag RI 604 halaman, jadwal sholat, dan arah kiblat dalam satu aplikasi untuk ikhwan & akhwat TQN Suryalaya Sirnarasa. Tanpa iklan, dan naskahnya tetap bisa dibuka tanpa internet."
     }
     </script>
-    <script type="module" crossorigin src="./assets/index-ByoAUDWH.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-UGneIUiu.css">
+    <script type="module" crossorigin src="./assets/index-zAUaq1pN.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-D8hFSNAv.css">
   </head>
   <body class="bg-surface text-on-surface font-sans antialiased selection:bg-primary selection:text-white">
     <div id="root"></div>

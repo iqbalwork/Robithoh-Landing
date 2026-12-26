@@ -1,23 +1,11 @@
-import React, { useState } from 'react';
-import {
-  Smartphone,
-  Sparkles,
-  Compass,
-  Clock,
-  BookOpen,
-  CheckCircle2,
-  Eye,
-  X,
-  Volume2,
-  Layers,
-  Settings,
-  ShieldCheck
-} from 'lucide-react';
+import React, { useEffect, useRef, useState } from 'react';
+import { X } from 'lucide-react';
+import { Modal } from './Modal';
+import { PhoneFrame } from './PhoneFrame';
+import { PLAY_STORE_URL } from '../data/releaseData';
 
 interface ShowcaseScreen {
   id: string;
-  badge: string;
-  badgeType: 'primary' | 'secondary' | 'gold' | 'emerald';
   title: string;
   subtitle: string;
   description: string;
@@ -28,350 +16,294 @@ interface ShowcaseScreen {
 const showcaseScreens: ShowcaseScreen[] = [
   {
     id: 'home',
-    badge: 'Layar 01 • Beranda',
-    badgeType: 'primary',
     title: 'Beranda & Hitung Sholat',
-    subtitle: 'Dashboard Amaliyah Terpadu',
-    description: 'Countdown sholat presisi, quote mutiara hikmah harian, dan akses langsung ke menu amaliyah utama.',
-    imageSrc: './assets/screenshots/home.png',
+    subtitle: 'Semua amaliyah dari satu layar',
+    description: 'Hitung mundur ke waktu sholat berikutnya, kutipan harian, dan pintasan ke menu amaliyah.',
+    imageSrc: './assets/screenshots/v2.6.2/home.webp',
     features: [
-      'Countdown Sholat Presisi per Kota',
-      '12 Menu Amaliyah Cepat & Terstruktur',
-      'Wasiat Tanbih & Mutiara Hikmah',
-      'Floating Pill Navigation Bar'
+      'Hitung mundur sholat sesuai kota Anda',
+      '12 menu amaliyah',
+      'Kutipan Tanbih & mutiara hikmah'
     ]
   },
   {
     id: 'sholat',
-    badge: 'Layar 02 • Ibadah',
-    badgeType: 'secondary',
-    title: 'Jadwal Sholat & Pengingat Akurat',
-    subtitle: 'Hisab GPS, Syuruq/Isyroq & Tarhim Subuh',
-    description: 'Tabel jadwal imsakiyah, sholat fardhu, Syuruq/Isyroq, dhuha, dan Tarhim Subuh dengan banner akurasi notifikasi.',
-    imageSrc: './assets/screenshots/sholat.png',
+    title: 'Jadwal Sholat & Pengingat',
+    subtitle: 'Termasuk Syuruq/Isyroq & Tarhim Subuh',
+    description: 'Jadwal imsak, sholat fardhu, Syuruq/Isyroq, dan dhuha, lengkap dengan pengingatnya.',
+    imageSrc: './assets/screenshots/sholat.webp',
     features: [
+      'Hisab Kemenag RI dengan koreksi ihtiyat',
       'Notifikasi Syuruq/Isyroq & Tarhim Subuh',
-      'Banner Akurasi Notifikasi & Optimasi Baterai',
-      'Pengaturan Pra-Adzan Tersimpan di SQLite Lokal',
-      'Standar Hisab Kemenag RI & Koreksi Ihtiyat'
+      'Pengingat sebelum adzan'
     ]
   },
   {
     id: 'quran',
-    badge: 'Layar 03 • Tilawah',
-    badgeType: 'primary',
-    title: 'Quran Hub & Mushaf Kemenag',
-    subtitle: 'Cari 6.236 Ayat & Mushaf 604 Halaman',
-    description: 'Pusat tilawah dengan pencarian 6.236 ayat, favorit, penanda bacaan, dan Mushaf Kemenag RI 604 halaman 100% offline.',
-    imageSrc: './assets/screenshots/quran.png',
+    title: 'Al-Qur\'an & Mushaf',
+    subtitle: 'Per surah atau per halaman mushaf',
+    description: 'Cari ayat, simpan favorit, dan lanjutkan dari bacaan terakhir.',
+    imageSrc: './assets/screenshots/v2.6.2/quran_tajwid.webp',
     features: [
-      'Pencarian Cepat 6.236 Ayat Al-Qur\'an',
-      'Favorit & Penanda Tilawah Terakhir',
-      'Mode Mushaf 604 Halaman Kemenag RI Offline',
-      'Navigasi 114 Surah & 30 Juz Instan'
+      'Navigasi 114 surah & 30 juz',
+      'Tajwid berwarna per ayat',
+      'Pencarian ayat & terjemah',
+      'Penanda bacaan terakhir'
     ]
   },
   {
     id: 'tasbih',
-    badge: 'Layar 04 • Tasbih',
-    badgeType: 'primary',
-    title: 'Smart Tasbih Merah-Putih',
-    subtitle: 'Untaian Butir Kurva Bezier & Haptik',
-    description: 'Tasbih digital interaktif dengan untaian butir merah-putih kurva Bezier, respon haptik, dan preset Dzikir Jahr 165x.',
-    imageSrc: './assets/screenshots/tasbih.png',
+    title: 'Tasbih Merah-Putih',
+    subtitle: 'Tasbih digital dengan getaran',
+    description: 'Geser atau ketuk untuk menghitung, dan HP akan bergetar.',
+    imageSrc: './assets/screenshots/v2.6.2/tasbih.webp',
     features: [
-      'Untaian Butir Merah-Putih Kurva Bezier Interaktif',
-      'Preset Dzikir Jahr 165x & Wirid Kemalaikatan',
-      'Respon Getaran Haptik Taktil & Suara',
-      'Indikator Putaran Selesai & Target Kustom'
+      'Pilihan Dzikir Jahr 165x & Wirid Kemalaikatan',
+      'Target hitungan bisa diatur sendiri',
+      'Penanda saat satu putaran selesai'
     ]
   },
   {
     id: 'dzikir',
-    badge: 'Layar 05 • Dzikir',
-    badgeType: 'primary',
     title: 'Dzikir Harian TQN',
-    subtitle: 'Amaliyah Dzikir & Khotaman',
+    subtitle: 'Amaliyah dzikir & khotaman',
     description: 'Panduan bacaan tasbih, lafadz tahlil, shalawat bani hasyim, dan urutan khotaman lengkap dengan transliterasi serta terjemah.',
-    imageSrc: './assets/screenshots/dzikir_harian.png',
+    imageSrc: './assets/screenshots/v2.6.2/dzikir.webp',
     features: [
       'Dzikir Jahr 165x & Dzikir Khofi',
       'Khotaman & Tawassul Silsilah',
-      'Transliterasi Latin & Terjemah',
-      'Navigasi Ayat Amaliyah Halus'
+      'Transliterasi Latin & terjemah'
     ]
   },
   {
     id: 'kiblat',
-    badge: 'Layar 06 • Kompas',
-    badgeType: 'gold',
     title: 'Penunjuk Arah Kiblat',
-    subtitle: 'Sensor Magnetik & Derajat Azimuth',
-    description: 'Kompas visual sensor magnetik real-time yang menunjukkan derajat ke Ka\'bah secara tepat.',
-    imageSrc: './assets/screenshots/kiblat.png',
+    subtitle: 'Arah dan jarak ke Ka\'bah',
+    description: 'Kompas yang mengikuti arah HP Anda dan menunjukkan derajat ke Ka\'bah.',
+    imageSrc: './assets/screenshots/kiblat.webp',
     features: [
-      'Derajat Azimuth & Arah Kompas Realtime',
-      'Jarak Presisi ke Ka\'bah (km)',
-      'Deteksi Status Akurasi Sensor GPS',
-      'Petunjuk Kalibrasi Putar Derajat'
+      'Jarak ke Ka\'bah dalam kilometer',
+      'Status akurasi sensor',
+      'Petunjuk kalibrasi kompas'
     ]
   },
   {
     id: 'pengaturan',
-    badge: 'Layar 07 • Pengaturan',
-    badgeType: 'secondary',
-    title: 'Pengaturan & Notifikasi Adzan',
-    subtitle: 'Kustomisasi Pribadi & Volume',
-    description: 'Atur suara notifikasi adzan mandiri, koreksi manual waktu sholat, dan preferensi widget home screen.',
-    imageSrc: './assets/screenshots/pengaturan.png',
+    title: 'Pengaturan',
+    subtitle: 'Sesuaikan dengan kebutuhan Anda',
+    description: 'Atur tema gelap, buka panduan fitur, dan hubungi tim Robithoh.',
+    imageSrc: './assets/screenshots/v2.6.2/pengaturan.webp',
     features: [
-      'Slider Volume Adzan Mandiri 0%–100%',
-      'Persistensi Tema Gelap & Pra-Adzan SQLite',
-      'Informasi Pembaruan v2.3.2 & Panduan Fitur',
-      'Pemisahan Menu CS & Kerjasama/Bisnis'
+      'Cek pembaruan aplikasi',
+      'Tema gelap',
+      'Panduan fitur & kontak bantuan'
     ]
   },
   {
     id: 'tawajjuh',
-    badge: 'Layar 08 • Tawajjuh',
-    badgeType: 'primary',
     title: 'Timer Tawajjuh 129 Detik',
-    subtitle: 'Metronom, Pulsing Halo & Floating Overlay',
-    description: 'Pengatur waktu tawajjuh khidmat 129 detik dengan metronom berirama, pulsing halo, dan mode floating overlay.',
-    imageSrc: './assets/screenshots/tawajjuh.png',
+    subtitle: 'Dengan irama metronom',
+    description: 'Pengatur waktu tawajjuh 129 detik yang bisa tampil mengambang di atas layar lain.',
+    imageSrc: './assets/screenshots/v2.6.2/tawajjuh.webp',
     features: [
-      'Durasi Presisi 129 Detik untuk Tawajjuh',
-      'Metronom Visual & Audio Berirama',
-      'Efek Pulsing Halo yang Menenangkan',
-      'Mode Floating Overlay di Atas Layar'
+      'Durasi 129 detik',
+      'Metronom dengan suara & gerak visual',
+      'Bisa mengambang di atas aplikasi lain'
     ]
   },
   {
     id: 'kalender-hijriyah',
-    badge: 'Layar 09 • Falak',
-    badgeType: 'emerald',
-    title: 'Kalender Hijriyah & Falak',
-    subtitle: 'MABIMS, Ummul Qura, Urfi & Manaqib CMS',
-    description: 'Kalender Hijriyah multi-metode hisab dengan transisi Maghrib dan sinkronisasi jadwal Manaqib CMS.',
-    imageSrc: './assets/screenshots/kalender_hijriyah.png',
+    title: 'Kalender Hijriyah',
+    subtitle: 'Dengan jadwal Manaqib & pengingat amaliyah',
+    description: 'Tanggal berganti saat Maghrib, dan jadwal Manaqib tampil di kalender.',
+    imageSrc: './assets/screenshots/v2.6.2/kalender.webp',
     features: [
-      'Metode Hisab Kemenag MABIMS, Ummul Qura & Urfi',
-      'Pergantian Tanggal Otomatis Saat Transisi Maghrib',
-      'Sinkronisasi Jadwal Manaqib CMS ke Kalender',
-      'Penanda Hari Besar Islam & Amaliyah Bulanan'
+      'Metode Kemenag MABIMS, Ummul Qura, atau Urfi',
+      'Jadwal Manaqib',
+      'Hari besar Islam & amaliyah bulanan'
     ]
   },
   {
     id: 'optimasi-baterai',
-    badge: 'Layar 10 • Optimasi',
-    badgeType: 'gold',
-    title: 'Panduan Optimasi Baterai OEM',
-    subtitle: 'Xiaomi, Oppo, Vivo, Infinix & Lainnya',
-    description: 'Panduan langkah demi langkah agar notifikasi waktu sholat, Syuruq, dan Tarhim Subuh tidak tertunda sistem.',
-    imageSrc: './assets/screenshots/optimasi_baterai.png',
+    title: 'Panduan Pengaturan Baterai',
+    subtitle: 'Agar notifikasi sholat tidak tertunda',
+    description: 'Langkah demi langkah supaya HP tidak menunda notifikasi sholat, Syuruq, dan Tarhim Subuh.',
+    imageSrc: './assets/screenshots/optimasi_baterai.webp',
     features: [
-      'Panduan Khusus OEM (Xiaomi, Oppo, Vivo, Infinix)',
-      'Mencegah Penghentian Alarm Latar Belakang',
-      'Terintegrasi dengan Banner Akurasi Notifikasi',
-      'Menjaga Ketepatan Waktu Adzan & Tarhim Subuh'
+      'Panduan untuk Xiaomi, Oppo, Vivo, Infinix, dan lainnya',
+      'Peringatan di layar jadwal sholat bila notifikasi berisiko tertunda'
+    ]
+  },
+  {
+    id: 'syair-suci',
+    title: '14 Syair Suci',
+    subtitle: 'Unduh sekali, putar tanpa internet',
+    description: 'Syair dalam adaptasi lagu yang bisa diunduh lalu diputar secara offline.',
+    imageSrc: './assets/screenshots/v2.6.2/syair_suci.webp',
+    features: [
+      '14 syair',
+      'Unduhan per judul dengan info ukuran',
+      'Pemutar dengan penggeser durasi'
+    ]
+  },
+  {
+    id: 'mode-baca',
+    title: 'Mode Baca Gelap',
+    subtitle: 'Ukuran teks & warna latar bisa diatur',
+    description: 'Atur ukuran huruf dan pilih latar Putih, Sepia, Khaki, atau Gelap saat membaca.',
+    imageSrc: './assets/screenshots/v2.6.2/dzikir_gelap.webp',
+    features: [
+      'Empat warna latar bacaan',
+      'Ukuran huruf bisa diperbesar',
+      'Teks Arab, Latin, dan terjemah'
+    ]
+  },
+  {
+    id: 'doa',
+    title: 'Doa & Munajat',
+    subtitle: 'Doa harian, wirid, dan munajat TQN',
+    description: 'Daftar doa dengan pencarian, dari uluk salam sampai doa setelah sholat.',
+    imageSrc: './assets/screenshots/v2.6.2/doa.webp',
+    features: [
+      '32 doa',
+      'Pencarian judul doa',
+      'Judul Arab di setiap doa'
     ]
   }
 ];
 
+const stepButtonClass =
+  'min-h-11 px-4 rounded-xl border border-slate-300 text-sm font-semibold text-on-surface hover:border-primary hover:text-primary transition-colors disabled:opacity-40 disabled:pointer-events-none';
+
 export const AppScreenshotsGallery: React.FC = () => {
   const [selectedScreen, setSelectedScreen] = useState<ShowcaseScreen | null>(null);
+  const [edges, setEdges] = useState({ start: true, end: false });
+  const stripRef = useRef<HTMLUListElement>(null);
 
-  const getBadgeStyle = (type: ShowcaseScreen['badgeType']) => {
-    switch (type) {
-      case 'primary':
-        return 'bg-red-soft text-primary';
-      case 'secondary':
-        return 'bg-amber-100 text-secondary';
-      case 'gold':
-        return 'bg-gold-light text-amber-800';
-      case 'emerald':
-        return 'bg-emerald-50 text-emerald-700';
-    }
+  useEffect(() => {
+    const strip = stripRef.current;
+    if (!strip) return;
+    const update = () =>
+      setEdges({
+        start: strip.scrollLeft < 8,
+        end: strip.scrollLeft + strip.clientWidth > strip.scrollWidth - 8
+      });
+    update();
+    strip.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    return () => {
+      strip.removeEventListener('scroll', update);
+      window.removeEventListener('resize', update);
+    };
+  }, []);
+
+  const step = (direction: 1 | -1) => {
+    const strip = stripRef.current;
+    if (!strip) return;
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    strip.scrollBy({ left: direction * strip.clientWidth * 0.8, behavior: calm ? 'auto' : 'smooth' });
   };
 
   return (
-    <section className="w-full py-20 sm:py-28 bg-surface-pure relative overflow-hidden" id="tampilan">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
-          <div>
-            <div className="inline-flex items-center gap-1.5 bg-gold-light px-3 py-1 rounded-full mb-3 border border-gold-accent/30">
-              <Sparkles className="w-3.5 h-3.5 text-secondary" />
-              <span className="text-[11px] font-bold text-secondary uppercase tracking-wider">
-                Tangkap Layar Aplikasi Nyata
-              </span>
-            </div>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-on-surface tracking-tight">
-              Eksplorasi Antarmuka Elegan Robithoh
-            </h2>
-            <p className="text-base sm:text-lg text-text-muted max-w-2xl mt-2 leading-relaxed">
-              Desain visual bernuansa putih bersih, aksen merah bersahaja, dan tipografi Al-Qur'an berskala tinggi yang nyaman dipandang.
-            </p>
-          </div>
-
-          <div className="flex items-center gap-2 bg-surface-container-high px-4 py-2.5 rounded-xl text-on-surface text-xs font-bold shrink-0 self-start md:self-end">
-            <Smartphone className="w-4 h-4 text-primary" />
-            <span>Pratinjau Layar v2.3.2</span>
-          </div>
+    <section className="scroll-mt-16 sm:scroll-mt-8 w-full py-20 sm:py-28 bg-surface-pure overflow-clip" id="tampilan">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row sm:items-end justify-between gap-6">
+        <div>
+          <h2 data-reveal="up" className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-on-surface tracking-tight">
+            Lihat Tampilan Robithoh
+          </h2>
+          <p data-reveal="up" style={{ '--i': 1 } as React.CSSProperties} className="mt-3 text-base sm:text-lg text-text-muted">
+            Geser, lalu pilih salah satu layar untuk melihat rinciannya.
+          </p>
         </div>
-
-        {/* 4 Main Screen Cards Showcase */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {showcaseScreens.slice(0, 4).map((screen) => (
-            <div
-              key={screen.id}
-              onClick={() => setSelectedScreen(screen)}
-              className="bg-surface-warm rounded-3xl p-4 flex flex-col gap-3.5 shadow-sm hover:shadow-md border border-border-hairline transition-all cursor-pointer group hover:-translate-y-1"
-            >
-              {/* Device Frame */}
-              <div className="w-full rounded-2xl overflow-hidden bg-slate-900 p-1.5 shadow-inner">
-                <div className="rounded-xl overflow-hidden aspect-[1008/2244] bg-surface relative">
-                  <img
-                    alt={screen.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                    src={screen.imageSrc}
-                  />
-                  <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                    <span className="bg-white/90 text-on-surface px-3 py-1.5 rounded-xl text-xs font-bold shadow-md flex items-center gap-1.5">
-                      <Eye className="w-3.5 h-3.5 text-primary" /> Perbesar
-                    </span>
-                  </div>
-                </div>
-              </div>
-
-              {/* Card Meta */}
-              <div className="flex flex-col px-1 pt-1">
-                <span className={`text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-md self-start ${getBadgeStyle(screen.badgeType)}`}>
-                  {screen.badge}
-                </span>
-                <h4 className="text-base font-bold text-on-surface mt-2 group-hover:text-primary transition-colors">
-                  {screen.title}
-                </h4>
-                <p className="text-xs text-text-muted mt-1 leading-snug">
-                  {screen.description}
-                </p>
-              </div>
-            </div>
-          ))}
+        <div className="flex gap-2 shrink-0">
+          <button type="button" onClick={() => step(-1)} disabled={edges.start} className={stepButtonClass}>
+            Sebelumnya
+          </button>
+          <button type="button" onClick={() => step(1)} disabled={edges.end} className={stepButtonClass}>
+            Berikutnya
+          </button>
         </div>
-
-        {/* Additional Screen Preview Grid (2 symmetrical rows of 3 cards) */}
-        <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
-          {showcaseScreens.slice(4).map((screen) => (
-            <div
-              key={screen.id}
-              onClick={() => setSelectedScreen(screen)}
-              className="bg-surface-warm p-5 sm:p-6 rounded-3xl flex items-center gap-4 sm:gap-5 shadow-sm hover:shadow-md border border-border-hairline transition-all cursor-pointer group hover:-translate-y-0.5"
-            >
-              <div className="w-18 sm:w-20 rounded-2xl overflow-hidden bg-slate-900 p-1 shrink-0 shadow-inner">
-                <img
-                  alt={screen.title}
-                  className="w-full aspect-[1008/2244] object-cover rounded-xl group-hover:scale-105 transition-transform duration-300"
-                  src={screen.imageSrc}
-                />
-              </div>
-              <div className="flex flex-col">
-                <span className={`text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-md self-start ${getBadgeStyle(screen.badgeType)}`}>
-                  {screen.badge}
-                </span>
-                <h4 className="text-base font-bold text-on-surface mt-1.5 group-hover:text-primary transition-colors">
-                  {screen.title}
-                </h4>
-                <p className="text-xs text-text-muted mt-1 leading-snug">
-                  {screen.description}
-                </p>
-              </div>
-            </div>
-          ))}
-        </div>
-
       </div>
 
-      {/* Full-Screen Detail Modal */}
-      {selectedScreen && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fadeIn"
-          onClick={() => setSelectedScreen(null)}
-        >
-          <div
-            className="relative w-full max-w-2xl bg-white border border-border-hairline rounded-3xl p-6 sm:p-8 shadow-2xl overflow-hidden max-h-[90vh] overflow-y-auto"
-            onClick={(e) => e.stopPropagation()}
+      <ul
+        ref={stripRef}
+        className="screen-strip mt-10 flex gap-5 sm:gap-7 overflow-x-auto snap-x pb-6 pt-2"
+      >
+        {showcaseScreens.map((screen, i) => (
+          <li
+            key={screen.id}
+            data-reveal="right"
+            style={{ '--i': i < 6 ? i : 0 } as React.CSSProperties}
+            className="snap-start shrink-0 w-[200px] sm:w-[230px]"
           >
             <button
-              onClick={() => setSelectedScreen(null)}
-              className="absolute top-5 right-5 p-2 rounded-xl bg-surface-warm hover:bg-slate-200 text-slate-500 hover:text-on-surface transition-colors cursor-pointer z-20"
-              aria-label="Tutup"
+              type="button"
+              onClick={() => setSelectedScreen(screen)}
+              aria-haspopup="dialog"
+              className="group block w-full text-left rounded-[32px]"
             >
-              <X className="w-5 h-5" />
+              <PhoneFrame
+                src={screen.imageSrc}
+                alt=""
+                className="transition-transform duration-300 group-hover:-translate-y-1.5 group-active:scale-[0.98]"
+              />
+              <span className="block mt-4 px-2 font-bold text-on-surface group-hover:text-primary transition-colors">
+                {screen.title}
+              </span>
             </button>
+          </li>
+        ))}
+      </ul>
 
-            <div className="grid grid-cols-1 sm:grid-cols-12 gap-6 items-center">
-              <div className="sm:col-span-5 flex justify-center">
-                <div className="w-[200px] sm:w-[220px] rounded-[36px] p-2 bg-slate-900 shadow-xl">
-                  <div className="rounded-[28px] overflow-hidden bg-black aspect-[1008/2244]">
-                    <img
-                      src={selectedScreen.imageSrc}
-                      alt={selectedScreen.title}
-                      className="w-full h-full object-cover"
-                    />
-                  </div>
-                </div>
-              </div>
+      {selectedScreen && (
+        <Modal
+          isOpen
+          onClose={() => setSelectedScreen(null)}
+          labelledBy="screen-modal-title"
+          panelClassName="relative w-full max-w-2xl bg-white rounded-3xl p-6 sm:p-8 shadow-2xl max-h-[90vh] overflow-y-auto"
+        >
+          <button
+            type="button"
+            onClick={() => setSelectedScreen(null)}
+            className="absolute top-4 right-4 p-3 rounded-xl bg-surface-warm hover:bg-slate-200 text-slate-600 hover:text-on-surface transition-colors z-20"
+            aria-label="Tutup"
+          >
+            <X className="w-5 h-5" />
+          </button>
 
-              <div className="sm:col-span-7 space-y-4">
-                <span className={`text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md inline-block ${getBadgeStyle(selectedScreen.badgeType)}`}>
-                  {selectedScreen.badge}
-                </span>
+          <div className="grid grid-cols-1 sm:grid-cols-12 gap-6 sm:gap-8 items-center">
+            <div className="sm:col-span-5 flex justify-center">
+              <PhoneFrame
+                src={selectedScreen.imageSrc}
+                alt={`Layar ${selectedScreen.title}`}
+                className="w-[200px] sm:w-[220px]"
+                eager
+              />
+            </div>
 
-                <h3 className="text-2xl font-extrabold text-on-surface">
-                  {selectedScreen.title}
-                </h3>
-
-                <p className="text-sm font-semibold text-secondary">
-                  {selectedScreen.subtitle}
-                </p>
-
-                <p className="text-xs sm:text-sm text-text-muted leading-relaxed">
-                  {selectedScreen.description}
-                </p>
-
-                <div className="pt-2 space-y-2">
-                  <h5 className="text-xs font-bold text-on-surface uppercase tracking-wider">
-                    Keunggulan Fitur:
-                  </h5>
-                  <div className="space-y-1.5">
-                    {selectedScreen.features.map((feat, i) => (
-                      <div key={i} className="flex items-center gap-2 text-xs text-on-surface">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                        <span>{feat}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="pt-3">
-                  <a
-                    href="https://play.google.com/store/apps/details?id=com.iqbalwork.robithoh"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-2 bg-primary text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow-sm hover:bg-primary-container transition-colors"
-                  >
-                    <Smartphone className="w-4 h-4" />
-                    <span>Coba di Aplikasi Robithoh</span>
-                  </a>
-                </div>
-              </div>
+            <div className="sm:col-span-7">
+              <h3 id="screen-modal-title" className="text-2xl font-extrabold text-on-surface sm:pr-10">
+                {selectedScreen.title}
+              </h3>
+              <p className="mt-1 text-sm font-semibold text-text-muted">{selectedScreen.subtitle}</p>
+              <p className="mt-4 text-sm text-on-surface leading-relaxed">{selectedScreen.description}</p>
+              <ul className="mt-4 space-y-1.5 pl-5 list-disc marker:text-primary text-sm text-on-surface">
+                {selectedScreen.features.map((feature) => (
+                  <li key={feature}>{feature}</li>
+                ))}
+              </ul>
+              <a
+                href={PLAY_STORE_URL}
+                target="_blank"
+                rel="noreferrer"
+                className="mt-6 inline-flex items-center min-h-11 bg-primary hover:bg-primary-container text-white text-sm font-bold px-5 rounded-xl transition-colors"
+              >
+                Unduh di Google Play
+              </a>
             </div>
           </div>
-        </div>
+        </Modal>
       )}
     </section>
   );
 };
-

@@ -7,14 +7,17 @@ import { AboutSection } from './components/AboutSection';
 import { Footer } from './components/Footer';
 import { DownloadCenterModal } from './components/DownloadCenterModal';
 import { ReleaseModal } from './components/ReleaseModal';
+import { useScrollReveal } from './useScrollReveal';
 
 export function App() {
   const [isDownloadOpen, setIsDownloadOpen] = useState(false);
   const [isReleaseModalOpen, setIsReleaseModalOpen] = useState(false);
 
+  useScrollReveal();
+
   return (
     <div className="min-h-screen bg-surface text-on-surface font-sans selection:bg-primary selection:text-white">
-      {/* Navigation Bar with v2.3.2 Announcement */}
+      {/* Navigation Bar with Release Announcement */}
       <Navbar
         onOpenDownload={() => setIsDownloadOpen(true)}
         onOpenReleaseModal={() => setIsReleaseModalOpen(true)}
@@ -23,14 +26,10 @@ export function App() {
       {/* Main Content Sections */}
       <main>
         <HeroSection
-          onOpenDownload={() => setIsDownloadOpen(true)}
           onOpenQrModal={() => setIsDownloadOpen(true)}
-          onOpenReleaseModal={() => setIsReleaseModalOpen(true)}
         />
 
-        <BentoFeatures
-          onOpenReleaseModal={() => setIsReleaseModalOpen(true)}
-        />
+        <BentoFeatures />
 
         {/* Real Screenshots Showcase Gallery */}
         <AppScreenshotsGallery />
@@ -40,9 +39,7 @@ export function App() {
       </main>
 
       {/* Footer */}
-      <Footer
-        onOpenDownload={() => setIsDownloadOpen(true)}
-      />
+      <Footer onOpenReleaseModal={() => setIsReleaseModalOpen(true)} />
 
       {/* Modals */}
       <ReleaseModal
